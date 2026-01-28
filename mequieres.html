@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pregunta importante ❤️</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            position: relative;
+            width: 300px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #yes {
+            background-color: #ff4d88;
+            color: white;
+            margin-right: 10px;
+        }
+
+        #no {
+            background-color: #ccc;
+            position: absolute;
+        }
+
+        #mensaje {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ff4d88;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>¿Me quieres? ❤️</h1>
+
+    <button id="yes" onclick="mostrarMensaje()">Sí</button>
+    <button id="no" onmouseover="moverBoton()">No</button>
+
+    <div id="mensaje">Yo sabía que me querías, yo también 💖</div>
+</div>
+
+<script>
+    function moverBoton() {
+        const botonNo = document.getElementById("no");
+        const container = document.querySelector(".container");
+
+        const maxX = container.clientWidth - botonNo.offsetWidth;
+        const maxY = container.clientHeight - botonNo.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        botonNo.style.left = x + "px";
+        botonNo.style.top = y + "px";
+    }
+
+    function mostrarMensaje() {
+        document.getElementById("mensaje").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
